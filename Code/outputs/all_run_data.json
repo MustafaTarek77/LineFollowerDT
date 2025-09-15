@@ -1,0 +1,122 @@
+[
+  {
+    "gains": {
+      "Kp": 1.0,
+      "Ki": 0.0,
+      "Kd": 0.05
+    },
+    "spawn": [
+      -0.5,
+      0.4,
+      0.2
+    ],
+    "noise": {
+      "noise_pos": 0.01,
+      "noise_theta": 0.01
+    },
+    "overshoot": 0.6603255722427407,
+    "steady": 0.021564039493339675,
+    "plot": "./outputs/lateral_error_run0.png",
+    "trajectory_plot": "./outputs/trajectory_run0.png"
+  },
+  {
+    "gains": {
+      "Kp": 1.0,
+      "Ki": 0.0,
+      "Kd": 0.05
+    },
+    "spawn": [
+      -0.5,
+      -0.4,
+      -0.1
+    ],
+    "noise": {
+      "noise_pos": 0.01,
+      "noise_theta": 0.01
+    },
+    "overshoot": 0.6244355246942359,
+    "steady": 0.022587019122220234,
+    "plot": "./outputs/lateral_error_run1.png",
+    "trajectory_plot": "./outputs/trajectory_run1.png"
+  },
+  {
+    "gains": {
+      "Kp": 2.0,
+      "Ki": 0.0,
+      "Kd": 0.1
+    },
+    "spawn": [
+      -0.5,
+      0.4,
+      0.2
+    ],
+    "noise": {
+      "noise_pos": 0.01,
+      "noise_theta": 0.01
+    },
+    "overshoot": 0.6367545298122556,
+    "steady": 0.01694405476882791,
+    "plot": "./outputs/lateral_error_run2.png",
+    "trajectory_plot": "./outputs/trajectory_run2.png"
+  },
+  {
+    "gains": {
+      "Kp": 2.0,
+      "Ki": 0.0,
+      "Kd": 0.1
+    },
+    "spawn": [
+      -0.5,
+      -0.4,
+      -0.1
+    ],
+    "noise": {
+      "noise_pos": 0.01,
+      "noise_theta": 0.01
+    },
+    "overshoot": 0.6443664481459036,
+    "steady": 0.016354144432078135,
+    "plot": "./outputs/lateral_error_run3.png",
+    "trajectory_plot": "./outputs/trajectory_run3.png"
+  },
+  {
+    "gains": {
+      "Kp": 3.0,
+      "Ki": 0.1,
+      "Kd": 0.2
+    },
+    "spawn": [
+      -0.5,
+      0.4,
+      0.2
+    ],
+    "noise": {
+      "noise_pos": 0.01,
+      "noise_theta": 0.01
+    },
+    "overshoot": 0.6327328110527457,
+    "steady": 0.017126367189618033,
+    "plot": "./outputs/lateral_error_run4.png",
+    "trajectory_plot": "./outputs/trajectory_run4.png"
+  },
+  {
+    "gains": {
+      "Kp": 3.0,
+      "Ki": 0.1,
+      "Kd": 0.2
+    },
+    "spawn": [
+      -0.5,
+      -0.4,
+      -0.1
+    ],
+    "noise": {
+      "noise_pos": 0.01,
+      "noise_theta": 0.01
+    },
+    "overshoot": 0.6392353273864333,
+    "steady": 0.01598311988523823,
+    "plot": "./outputs/lateral_error_run5.png",
+    "trajectory_plot": "./outputs/trajectory_run5.png"
+  }
+]

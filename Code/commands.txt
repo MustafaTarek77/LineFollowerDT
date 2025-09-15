@@ -1,0 +1,42 @@
+add component -type Python -name simulatorAgent
+add component -type Python -name controllerAgent
+add component -type Python -name uiAgent
+
+add port -componentName simulatorAgent  -gateway python2DtEthernet -name sim_port
+add port -componentName controllerAgent -gateway python2DtEthernet -name ctrl_port
+add port -componentName uiAgent         -gateway python2DtEthernet -name ui_port
+
+config port -componentName simulatorAgent  -portName sim_port  -macAddress 12:34:56:78:91:02 -ipAddress 192.168.3.2
+config port -componentName controllerAgent -portName ctrl_port -macAddress 12:34:56:78:91:04 -ipAddress 192.168.3.4
+config port -componentName uiAgent         -portName ui_port   -macAddress 12:34:56:78:91:06 -ipAddress 192.168.3.6
+
+define componentSignals -componentName simulatorAgent -signals [sim_pose_x_signal:double:output,sim_pose_y_signal:double:output,sim_pose_theta_signal:double:output,sim_finish_signal:bool:output,sim_linear_velocity_cmd_signal:double:input,sim_angular_velocity_cmd_signal:double:input]
+
+define componentSignals -componentName controllerAgent -signals [ctrl_pose_x_signal:double:input,ctrl_pose_y_signal:double:input,ctrl_pose_theta_signal:double:input,ctrl_finish_signal:bool:input,ctrl_linear_velocity_cmd_signal:double:output,ctrl_angular_velocity_cmd_signal:double:output]
+
+define componentSignals -componentName uiAgent -signals [ui_pose_x_signal:double:input,ui_pose_y_signal:double:input,ui_pose_theta_signal:double:input,ui_finish_signal:bool:input]
+
+add portSocket -componentName simulatorAgent  -portName sim_port  -ipPortNum 8070 -socketType server
+add portSocket -componentName controllerAgent -portName ctrl_port -ipPortNum 8070 -socketType client
+
+add portSocket -componentName simulatorAgent  -portName sim_port  -ipPortNum 8080 -socketType server
+add portSocket -componentName uiAgent         -portName ui_port   -ipPortNum 8080 -socketType client
+
+connect signals -sourceSignal simulatorAgent.sim_pose_x_signal -destSignal controllerAgent.ctrl_pose_x_signal -sourcePortName sim_port -destPortName ctrl_port
+connect signals -sourceSignal simulatorAgent.sim_pose_y_signal -destSignal controllerAgent.ctrl_pose_y_signal -sourcePortName sim_port -destPortName ctrl_port
+connect signals -sourceSignal simulatorAgent.sim_pose_theta_signal -destSignal controllerAgent.ctrl_pose_theta_signal -sourcePortName sim_port -destPortName ctrl_port
+connect signals -sourceSignal simulatorAgent.sim_finish_signal -destSignal controllerAgent.ctrl_finish_signal -sourcePortName sim_port -destPortName ctrl_port
+
+connect signals -sourceSignal controllerAgent.ctrl_linear_velocity_cmd_signal -destSignal simulatorAgent.sim_linear_velocity_cmd_signal -sourcePortName ctrl_port -destPortName sim_port
+connect signals -sourceSignal controllerAgent.ctrl_angular_velocity_cmd_signal -destSignal simulatorAgent.sim_angular_velocity_cmd_signal -sourcePortName ctrl_port -destPortName sim_port
+
+connect signals -sourceSignal simulatorAgent.sim_pose_x_signal -destSignal uiAgent.ui_pose_x_signal -sourcePortName sim_port -destPortName ui_port
+connect signals -sourceSignal simulatorAgent.sim_pose_y_signal -destSignal uiAgent.ui_pose_y_signal -sourcePortName sim_port -destPortName ui_port
+connect signals -sourceSignal simulatorAgent.sim_pose_theta_signal -destSignal uiAgent.ui_pose_theta_signal -sourcePortName sim_port -destPortName ui_port
+connect signals -sourceSignal simulatorAgent.sim_finish_signal -destSignal uiAgent.ui_finish_signal -sourcePortName sim_port -destPortName ui_port
+
+set workspaceDir .
+set digitalTwinName line_following_robot_dt
+set simulationStep 0.1 s
+set totalSimTime 1000 s
+generate -overwrite
